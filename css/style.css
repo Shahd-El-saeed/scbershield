@@ -1,0 +1,329 @@
+/* =========================
+   1. General Settings
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #38bdf8;
+    --secondary: #2563eb;
+    --dark: #071426;
+    --card: #10243d;
+    --text: #f1f5f9;
+    --muted: #a9bbcf;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* =========================
+   2. Navigation Bar
+========================= */
+
+header {
+    background-color: #0b1b30;
+    padding: 18px 7%;
+    border-bottom: 1px solid #1e3a5f;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--primary);
+}
+
+/* =========================
+   3. Home Hero Section
+========================= */
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    background: linear-gradient(
+        120deg,
+        #071426,
+        #102f52
+    );
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary);
+    color: #071426;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #7dd3fc;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   4. General Sections
+========================= */
+
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section {
+    padding: 70px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--card);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #1e3a5f;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+/* =========================
+   5. Forms
+========================= */
+
+.form-box {
+    max-width: 600px;
+    margin: auto;
+    background-color: var(--card);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.form-box input,
+.form-box textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 5px;
+    background-color: #071426;
+    border: 1px solid #315174;
+    border-radius: 7px;
+    color: white;
+}
+
+.form-box label {
+    display: block;
+    margin-top: 15px;
+}
+
+.error {
+    color: #ff7777;
+    font-size: 13px;
+}
+
+.success {
+    color: #4ade80;
+    margin-top: 15px;
+}
+
+/* =========================
+   6. Footer
+========================= */
+
+footer {
+    background-color: #0b1b30;
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    margin-top: 50px;
+}
+
+/* =========================
+   7. Dark / Light Mode
+========================= */
+
+body.light-mode {
+    --dark: #eef5fc;
+    --card: #ffffff;
+    --text: #10243d;
+    --muted: #52657b;
+}
+
+body.light-mode header,
+body.light-mode footer {
+    background-color: #dceaf7;
+}
+
+body.light-mode .form-box input,
+body.light-mode .form-box textarea {
+    background-color: white;
+    color: #10243d;
+}
+
+/* =========================
+   8. Responsive Design
+========================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 90%;
+    }
+}
+.form-box input[type="radio"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.form-box .btn { margin-top: 15px; }
+
+body.light-mode { --primary: #0369a1; }
+
+body.light-mode .hero {
+    background: linear-gradient(120deg, #eef5fc, #cfe3f7);
+}
+
+body.light-mode .btn { color: white; }
+body.light-mode .btn:hover { background-color: #075985; }
+.form-box input[type="radio"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.form-box .btn { margin-top: 15px; }
+
+body.light-mode { --primary: #0369a1; }
+
+body.light-mode .hero {
+    background: linear-gradient(120deg, #eef5fc, #cfe3f7);
+}
+
+body.light-mode .btn { color: white; }
+body.light-mode .btn:hover { background-color: #075985; }
+
+/* شريط قوة الباسورد */
+.strength-bar {
+    height: 8px;
+    border-radius: 5px;
+    background: #315174;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0;
+    transition: 0.3s;
+}
+.card .icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.card:hover {
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.45);
+}
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
